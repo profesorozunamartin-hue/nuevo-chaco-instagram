@@ -1,0 +1,15 @@
+NUEVO CHACO — Instagram automático V1
+Repositorio independiente: nuevo-chaco-instagram (público, necesario para que Meta lea los JPEG).
+No modifica el portal, sus RSS, Apps Script, Facebook ni Info Gran Chaco.
+
+INSTALACIÓN DESDE EL CELULAR
+1. Abrí GitHub en Chrome, activá Sitio para computadoras y creá el repositorio público nuevo-chaco-instagram. Inicializalo con README.
+2. Descomprimí este ZIP. Subí su contenido (no el ZIP) al repositorio. Conservá las carpetas assets, tests, media y .github/workflows. Si el gestor de archivos no muestra .github, habilitá mostrar archivos ocultos. Si GitHub no permite subir carpetas desde el celular, creá cada archivo con su ruta mediante Add file > Create new file; para los archivos binarios usá Upload files en su carpeta correspondiente. No compartas tokens en archivos ni en mensajes públicos.
+3. En Actions > Instagram — Nuevo Chaco > Run workflow, elegí demo o preview. No requiere token y no publica. En Artifacts descargá NC-previsualizacion. Demo usa datos ilustrativos; preview usa noticias reales del portal.
+4. Antes de publicar, en Settings > Secrets and variables > Actions > Secrets agregá META_PAGE_TOKEN (token autorizado para publicar) y META_IG_ID (ID profesional de Instagram de Nuevo Chaco). No uses las credenciales de Info Gran Chaco. Verificá con Meta que el token y la versión Graph sean compatibles con la cuenta. La variable opcional META_GRAPH_VERSION cambia la versión de API.
+5. Solo tras aprobar las placas, en Variables agregá IG_ENABLED con valor true. Ejecutá publish una primera vez: establece el punto de partida, sin publicar noticias anteriores. Las siguientes ejecuciones toman noticias nuevas. Para detenerlo, cambiá IG_ENABLED a false.
+
+Fuente: https://nuevochacodiariodigital.pages.dev/data/list.json (articles; debe ser accesible públicamente). Enlaces a /noticias/slug/.
+Horario heredado: minutos 13 y 43 de cada hora, hasta 3 noticias por ejecución y 60 en 24 h, antigüedad máxima 72 horas. GitHub puede demorar los cron. Editá config.json para modificar límites y exclusiones. El estado independiente evita duplicados y se conserva en state.json. Se necesita permiso de escritura del workflow en el repositorio.
+Las placas son una reconstrucción dinámica de los dos diseños aprobados: assets/references conserva ambos originales y assets conserva los encabezados y remates recortados. Imágenes finales JPEG 1080 x 1350. Sin imagen válida o marcada como sensible se usa el modelo institucional. Los ejemplos no se publican.
+Pruebas locales: python -m unittest discover -s tests -v; python instagram.py demo. No se verificó la API de Meta ni la fuente en producción durante la construcción de este paquete.
